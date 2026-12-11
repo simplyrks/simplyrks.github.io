@@ -61,9 +61,6 @@ p { margin: 0 0 1em; }
 .skip:focus { top: 12px; }
 
 /* ---------- top strip for recruiters ---------- */
-.strip { background: var(--night); color: #EDE4D3; font-size: 14.5px; text-align: center; padding: 8px var(--gutter); }
-.strip a { text-decoration: underline; text-underline-offset: 3px; color: var(--marigold-2); }
-.strip a:hover { color: #fff; }
 
 /* ---------- progress ---------- */
 .progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 70; background: linear-gradient(90deg, var(--marigold), var(--leaf-2)); transform-origin: 0 50%; transform: scaleX(0); }
