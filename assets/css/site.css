@@ -132,7 +132,7 @@ p { margin: 0 0 1em; }
 @property --spin { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
 @keyframes spin { to { --spin: 360deg; } }
 .brand-name { display: none; }
-@media (min-width: 560px) { .brand-name { display: inline; } }
+@media (min-width: 560px) { .brand-name { display: inline; white-space: nowrap; } }
 
 .nav-links { display: none; gap: 4px; margin-left: auto; }
 .nav-links a {
@@ -158,9 +158,11 @@ p { margin: 0 0 1em; }
 .kbd-btn:hover, .icon-btn:hover { border-color: var(--line-2); box-shadow: var(--shadow); transform: translateY(-1px); }
 .icon-btn { width: 36px; padding: 0; justify-content: center; }
 .play-label { display: none; }
-@media (min-width: 480px) { .play-label { display: inline; } }
+/* labels only where the header has room: between the phone layout and the nav links, and on wide screens */
+@media (min-width: 720px) and (max-width: 899px), (min-width: 1536px) { .play-label { display: inline; } }
 .play-btn { padding: 0 10px; }
 @media (min-width: 480px) { .play-btn { padding: 0 12px; } }
+.kbd-btn { white-space: nowrap; }
 kbd {
   font-family: var(--mono); font-size: 12px; padding: 1px 6px; border-radius: 6px;
   border: 1px solid var(--line-2); background: var(--bg); color: var(--muted);
