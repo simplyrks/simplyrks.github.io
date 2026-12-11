@@ -9,6 +9,7 @@ Plain HTML, CSS and JavaScript: no framework, no build step, no server.
 index.html                    portfolio home
 portfolio/index.html          exact copy of index.html, so /portfolio/ shows the same page
 work/*.html                   one page per case study
+takeitonline/                 Take it Online: freelance landing page for local businesses (own css/js/images)
 notes/                        product notes (coming soon)
 photography/                  gallery (coming soon)
 assets/css/site.css           styles, light and dark themes
