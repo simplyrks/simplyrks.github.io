@@ -13,8 +13,8 @@
     hi: "नमस्ते रवि जी, मैंने Take it Online देखा। मुझे अपना बिज़नेस ऑनलाइन लाना है।"
   };
   var TITLE = {
-    en: "Take it Online · Get your local business online | Mumbai & Jamshedpur",
-    hi: "Take it Online · अपने बिज़नेस को ऑनलाइन लाएँ | मुंबई और जमशेदपुर"
+    en: "Take it Online · Get your local business online, anywhere in India",
+    hi: "Take it Online · अपने बिज़नेस को ऑनलाइन लाएँ, भारत में कहीं भी"
   };
   var MSG = {
     missing: { en: "Please add your name and phone number.", hi: "कृपया अपना नाम और फ़ोन नंबर लिखें।" },
@@ -169,6 +169,38 @@
         .catch(function () { say("err", "err"); });
     });
   }
+
+  /* ---------- package details (clickable tiers) ---------- */
+  var BOOK = {
+    en: function (n, p) { return "Hi Ravi, I'd like to book the " + n + " package (" + p + "). How do I pay the 20% advance?"; },
+    hi: function (n, p) { return "नमस्ते रवि जी, मुझे " + n + " पैकेज (" + p + ") बुक करना है। 20% एडवांस कैसे दूँ?"; }
+  };
+  var lastPlan = null;
+  function openPlan(id, from) {
+    var d = document.getElementById(id);
+    if (!d) return;
+    lastPlan = from || null;
+    if (d.showModal) d.showModal(); else d.setAttribute("open", "");
+    doc.classList.add("dlg-open");
+  }
+  $$(".plan-dlg").forEach(function (d) {
+    d.addEventListener("close", function () { doc.classList.remove("dlg-open"); if (lastPlan) lastPlan.focus(); });
+    d.addEventListener("click", function (e) {
+      if (e.target === d || e.target.closest("[data-close]")) { if (d.close) d.close(); else { d.removeAttribute("open"); doc.classList.remove("dlg-open"); } }
+    });
+  });
+  $$("[data-plan]").forEach(function (card) {
+    var btn = $(".plan-more", card);
+    card.addEventListener("click", function (e) {
+      if (e.target.closest("a")) return;
+      openPlan(card.getAttribute("data-plan"), btn);
+    });
+  });
+  $$("[data-wa-plan]").forEach(function (a) {
+    a.addEventListener("click", function () {
+      a.href = waLink(BOOK[lang()](a.getAttribute("data-wa-plan"), a.getAttribute("data-wa-price")));
+    });
+  });
 
   if (reduce) $$("svg").forEach(function (s) { if (s.pauseAnimations) s.pauseAnimations(); });
   onScroll();
